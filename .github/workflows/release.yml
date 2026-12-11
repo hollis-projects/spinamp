@@ -19,7 +19,7 @@ jobs:
         include:
           - { os: macos-latest, args: "--target aarch64-apple-darwin", targets: "aarch64-apple-darwin" }
           - { os: windows-latest, args: "", targets: "" }
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ startsWith(matrix.os, 'macos') && fromJSON('["self-hosted","mac"]') || fromJSON('["self-hosted","build"]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -91,7 +91,7 @@ jobs:
 
   checksums:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, build]
     steps:
       - name: Publish SHA256SUMS
         env:
